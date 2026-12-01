@@ -1,0 +1,12 @@
+{
+  "name": "flicket",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently -n server,client -c blue,green \"npm --prefix server start\" \"npm --prefix client run dev\"",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
