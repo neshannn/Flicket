@@ -1,16 +1,60 @@
-function App() {
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Home from "./pages/public/Home";
+import Login from "./pages/public/Login";
+import Register from "./pages/public/Register";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminOverview from "./pages/admin/AdminOverview";
+import ManageScreens from "./pages/admin/ManageScreens";
+import ManageMovies from "./pages/admin/ManageMovies";
+import ManageShows from "./pages/admin/ManageShows";
+import { useAuth } from "./context/AuthContext";
+
+function MyBookingsPlaceholder() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 text-slate-100">
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900 px-12 py-10 shadow-2xl">
-        <h1 className="text-3xl font-bold tracking-tight text-white">
-          Flicket Frontend Initialized
-        </h1>
-        <p className="text-sm text-slate-400">
-          React + Vite + Tailwind CSS v4 is ready.
-        </p>
-      </div>
+    <div className="p-8 text-center">
+      <h1 className="text-2xl font-bold text-ink">My Bookings</h1>
+      <p className="mt-2 text-mute-light">Your bookings will appear here.</p>
     </div>
-  )
+  );
 }
 
-export default App
+function App() {
+  const { loading } = useAuth();
+
+  if (loading) return null;
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route
+          path="/my-bookings"
+          element={
+            <ProtectedRoute>
+              <MyBookingsPlaceholder />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute adminOnly>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminOverview />} />
+          <Route path="screens" element={<ManageScreens />} />
+          <Route path="movies" element={<ManageMovies />} />
+          <Route path="shows" element={<ManageShows />} />
+        </Route>
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

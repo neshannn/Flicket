@@ -1,1 +1,166 @@
 @import "tailwindcss";
+
+@theme {
+  /* ------------------------------------------------------------------
+     Typography — Inter substitutes PlayStation SST (see DESIGN.md)
+     ------------------------------------------------------------------ */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+
+  --text-display-xl: 54px;
+  --text-display-xl--line-height: 1.25;
+  --text-display-xl--letter-spacing: -0.1px;
+  --text-display-xl--font-weight: 300;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 1.25;
+  --text-display-lg--letter-spacing: 0.1px;
+  --text-display-lg--font-weight: 300;
+
+  --text-display-md: 35px;
+  --text-display-md--line-height: 1.25;
+  --text-display-md--letter-spacing: 0;
+  --text-display-md--font-weight: 300;
+
+  --text-heading-xl: 28px;
+  --text-heading-xl--line-height: 1.25;
+  --text-heading-xl--letter-spacing: 0.1px;
+  --text-heading-xl--font-weight: 300;
+
+  --text-heading-lg: 22px;
+  --text-heading-lg--line-height: 1.25;
+  --text-heading-lg--letter-spacing: 0.1px;
+  --text-heading-lg--font-weight: 300;
+
+  --text-heading-md: 18px;
+  --text-heading-md--line-height: 1;
+  --text-heading-md--letter-spacing: 0;
+  --text-heading-md--font-weight: 600;
+
+  --text-body-md: 18px;
+  --text-body-md--line-height: 1.5;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-strong: 18px;
+  --text-body-strong--line-height: 1.25;
+  --text-body-strong--letter-spacing: 0.4px;
+  --text-body-strong--font-weight: 500;
+
+  --text-body-sm: 16px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--letter-spacing: 0;
+  --text-body-sm--font-weight: 400;
+
+  --text-caption-md: 14px;
+  --text-caption-md--line-height: 1.5;
+  --text-caption-md--letter-spacing: 0;
+  --text-caption-md--font-weight: 400;
+
+  --text-caption-sm: 12px;
+  --text-caption-sm--line-height: 1.5;
+  --text-caption-sm--letter-spacing: 0;
+  --text-caption-sm--font-weight: 500;
+
+  --text-button-lg: 18px;
+  --text-button-lg--line-height: 1.25;
+  --text-button-lg--letter-spacing: 0.45px;
+  --text-button-lg--font-weight: 700;
+
+  --text-button-md: 14px;
+  --text-button-md--line-height: 1.25;
+  --text-button-md--letter-spacing: 0.324px;
+  --text-button-md--font-weight: 700;
+
+  /* ------------------------------------------------------------------
+     Brand & accent
+     ------------------------------------------------------------------ */
+  --color-primary: #0070d1;
+  --color-primary-pressed: #0064b7;
+  --color-primary-active: #004d8d;
+  --color-commerce: #d53b00;
+  --color-commerce-pressed: #aa2f00;
+
+  /* ------------------------------------------------------------------
+     Ink, text & hairlines
+     ------------------------------------------------------------------ */
+  --color-ink: #000000;
+  --color-ink-deep: #121314;
+  --color-ink-elevated: #181818;
+  --color-charcoal: #1f2024;
+  --color-body-light: rgb(0 0 0 / 0.6);
+  --color-mute-light: #6b6b6b;
+  --color-ash-light: #cccccc;
+  --color-body-dark: rgb(255 255 255 / 0.7);
+  --color-mute-dark: rgb(229 229 229 / 0.55);
+  --color-ash-dark: rgb(229 229 229 / 0.2);
+
+  /* ------------------------------------------------------------------
+     Surfaces
+     ------------------------------------------------------------------ */
+  --color-canvas-light: #ffffff;
+  --color-surface-soft: #f3f3f3;
+  --color-surface-card: #f5f7fa;
+  --color-surface-filter: rgb(245 247 250 / 0.3);
+  --color-canvas-dark: #000000;
+  --color-surface-dark-elevated: #121314;
+  --color-surface-dark-card: #181818;
+  --color-hairline-light: #f3f3f3;
+  --color-hairline-dark: rgb(229 229 229 / 0.2);
+  --color-on-dark: #ffffff;
+  --color-on-dark-mute: #cccccc;
+
+  /* ------------------------------------------------------------------
+     Semantic & brand gradient
+     ------------------------------------------------------------------ */
+  --color-link-light: #0064b7;
+  --color-link-dark: #53b1ff;
+  --color-warning: #c81b3a;
+  --color-gold-start: #ffce21;
+  --color-gold-mid: #f5a623;
+  --color-gold-end: #ee8e00;
+
+  /* ------------------------------------------------------------------
+     Radius scale — 4 / 8 / pill rhythm
+     ------------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas-light font-sans text-ink antialiased;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 60px;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  /* Respect reduced motion everywhere */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
