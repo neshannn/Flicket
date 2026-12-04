@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Bell, Play } from "lucide-react";
 import { formatDuration, formatPrice } from "../../data/mockMovies";
 
@@ -88,7 +89,11 @@ export default function MovieCard({
 
   return (
     <article className="flex flex-col overflow-hidden rounded-md bg-surface-card">
-      <div className="relative aspect-video overflow-hidden">
+      <Link
+        to={`/movies/${movie.id}`}
+        aria-label={`View ${movie.title}`}
+        className="relative block aspect-video overflow-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:outline-none"
+      >
         <img
           src={movie.backdropUrl}
           alt=""
@@ -97,7 +102,7 @@ export default function MovieCard({
           loading="lazy"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
           <div className="flex flex-wrap gap-1.5">
             {movie.formats.map((format) => (
               <span
@@ -112,10 +117,17 @@ export default function MovieCard({
             {movie.rating}
           </span>
         </div>
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-heading-lg font-light text-balance text-ink">{movie.title}</h3>
+        <h3 className="font-display text-heading-lg font-light text-balance text-ink">
+          <Link
+            to={`/movies/${movie.id}`}
+            className="rounded-sm transition-colors duration-150 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:outline-none"
+          >
+            {movie.title}
+          </Link>
+        </h3>
         <p className="mt-1 text-caption-md text-mute-light">
           {movie.genre} · {movie.language} · {formatDuration(movie.durationMinutes)}
         </p>

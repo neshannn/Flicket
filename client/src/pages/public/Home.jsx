@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/common/Navbar";
 import Footer from "../../components/common/Footer";
 import Container from "../../components/common/Container";
@@ -6,7 +7,6 @@ import DateStrip from "../../components/common/DateStrip";
 import FilterChip from "../../components/common/FilterChip";
 import BlueCtaBand from "../../components/common/BlueCtaBand";
 import TrailerModal from "../../components/common/TrailerModal";
-import BookingModal from "../../components/common/BookingModal";
 import SpotlightHero from "../../components/movies/SpotlightHero";
 import MovieCard from "../../components/movies/MovieCard";
 import TrendingRail from "../../components/movies/TrendingRail";
@@ -15,7 +15,6 @@ import {
   FORMAT_OPTIONS,
   GENRE_OPTIONS,
   LANGUAGE_OPTIONS,
-  getFirstBookableShowtime,
   getShowtimesFor,
   movies as fallbackMovies,
   showDates,
@@ -47,6 +46,7 @@ function mapApiShow(show) {
 
   return {
     id: `show-${show.id}`,
+    showId: show.id,
     date: show.show_date,
     dateLabel: show.show_date
       ? FULL_DATE_FORMAT.format(new Date(`${show.show_date}T00:00:00`))
@@ -126,13 +126,13 @@ function FilterGroup({ label, options, value, onChange }) {
 }
 
 export default function Home() {
+  const navigate = useNavigate();
   const [status, setStatus] = useState("now_showing");
   const [dateIso, setDateIso] = useState(showDates[0].iso);
   const [format, setFormat] = useState("All");
   const [genre, setGenre] = useState("All");
   const [language, setLanguage] = useState("All");
   const [trailerMovie, setTrailerMovie] = useState(null);
-  const [booking, setBooking] = useState(null);
   const [toast, setToast] = useState("");
   const [catalogMovies, setCatalogMovies] = useState(fallbackMovies);
   const toastTimer = useRef(null);
@@ -209,18 +209,12 @@ export default function Home() {
   }, [catalogMovies, status, genre, language, format]);
 
   const openBooking = (movie, showtime) => {
-    const chosen =
-      showtime ??
-      getFirstBookableShowtime(movie, dateIso, format) ??
-      getFirstBookableShowtime(movie, dateIso) ??
-      getFirstBookableShowtime(movie, showDates[0].iso);
-
-    if (chosen) {
-      setBooking({ movie, showtime: chosen });
+    if (showtime?.showId) {
+      navigate(`/shows/${showtime.showId}/seats`);
       return;
     }
 
-    notify(`No bookable shows for ${movie.title} on this date.`);
+    navigate(`/movies/${movie.id}`);
   };
 
   const handleRemind = (movie) => {
@@ -397,11 +391,6 @@ export default function Home() {
       <TrailerModal
         movie={trailerMovie}
         onClose={() => setTrailerMovie(null)}
-      />
-      <BookingModal
-        key={booking?.showtime.id ?? "empty"}
-        selection={booking}
-        onClose={() => setBooking(null)}
       />
 
       <div

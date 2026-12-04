@@ -2,6 +2,9 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
+import MovieDetails from "./pages/public/MovieDetails";
+import SeatSelection from "./pages/user/SeatSelection";
+import Checkout from "./pages/user/Checkout";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import AdminLayout from "./pages/admin/AdminLayout";
 import AdminOverview from "./pages/admin/AdminOverview";
@@ -28,8 +31,25 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/movies/:id" element={<MovieDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route
+          path="/shows/:id/seats"
+          element={
+            <ProtectedRoute>
+              <SeatSelection />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/checkout/:showId"
+          element={
+            <ProtectedRoute>
+              <Checkout />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/my-bookings"
           element={

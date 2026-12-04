@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
 export default function Login() {
@@ -8,13 +8,21 @@ export default function Login() {
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     try {
       const { user } = await login(email, password);
-      navigate(user.role === 'admin' ? '/admin' : '/');
+      const redirect = searchParams.get('redirect');
+      const target =
+        redirect && redirect.startsWith('/') && !redirect.startsWith('//')
+          ? redirect
+          : user.role === 'admin'
+            ? '/admin'
+            : '/';
+      navigate(target, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
     }

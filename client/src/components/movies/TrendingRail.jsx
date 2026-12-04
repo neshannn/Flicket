@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import Container from "../common/Container";
 import { formatPrice } from "../../data/mockMovies";
@@ -85,7 +86,12 @@ export default function TrendingRail({ movies, onBook, onTrailer }) {
                         ))}
                       </div>
                       <h3 className="mt-2 truncate font-display text-body-sm font-light text-white">
-                        {movie.title}
+                        <Link
+                          to={`/movies/${movie.id}`}
+                          className="rounded-sm transition-colors duration-150 hover:text-link-dark focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark-card focus-visible:outline-none"
+                        >
+                          {movie.title}
+                        </Link>
                       </h3>
                       <p className="mt-0.5 truncate font-sans text-caption-sm tabular-nums text-on-dark-mute">
                         From {formatPrice(400)} · {movie.language}
