@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useParams } from "react-router-dom";
 import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
@@ -22,6 +22,11 @@ function MyBookingsPlaceholder() {
   );
 }
 
+function SeatSelectionRoute() {
+  const { id } = useParams();
+  return <SeatSelection key={id} />;
+}
+
 function App() {
   const { loading } = useAuth();
 
@@ -38,7 +43,7 @@ function App() {
           path="/shows/:id/seats"
           element={
             <ProtectedRoute>
-              <SeatSelection />
+              <SeatSelectionRoute />
             </ProtectedRoute>
           }
         />

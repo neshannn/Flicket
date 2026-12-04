@@ -178,6 +178,11 @@ export default function Home() {
     [catalogMovies]
   );
 
+  const spotlightShowtime =
+    spotlightMovie?.showtimes?.find((show) => show.occupancy !== "sold_out") ??
+    spotlightMovie?.showtimes?.[0] ??
+    null;
+
   const notify = (message) => {
     window.clearTimeout(toastTimer.current);
     setToast(message);
@@ -235,7 +240,7 @@ export default function Home() {
       <main id="main-content">
         <SpotlightHero
           movie={spotlightMovie}
-          onBook={() => openBooking(spotlightMovie)}
+          onBook={() => openBooking(spotlightMovie, spotlightShowtime)}
           onTrailer={() => setTrailerMovie(spotlightMovie)}
         />
 
