@@ -258,7 +258,7 @@ export default function Home() {
                 </p>
                 <h2
                   id="catalog-title"
-                  className="mt-2 text-display-lg text-balance text-ink"
+                  className="mt-2 font-display text-display-lg font-light text-balance text-ink"
                 >
                   {status === "now_showing" ? "Now Showing" : "Coming Soon"}
                 </h2>
@@ -285,7 +285,7 @@ export default function Home() {
                   }`}
                 >
                   Now Showing
-                  <span className="text-caption-sm text-primary">{nowCount}</span>
+                  <span className="font-sans text-caption-sm tabular-nums text-primary">{nowCount}</span>
                 </button>
                 <button
                   type="button"
@@ -298,7 +298,7 @@ export default function Home() {
                   }`}
                 >
                   Coming Soon
-                  <span className="text-caption-sm text-primary">{soonCount}</span>
+                  <span className="font-sans text-caption-sm tabular-nums text-primary">{soonCount}</span>
                 </button>
               </div>
             </div>
@@ -362,7 +362,7 @@ export default function Home() {
               </div>
             ) : (
               <div className="mt-8 rounded-md border border-hairline-light bg-surface-card p-12 text-center">
-                <h3 className="text-heading-lg text-ink">
+                <h3 className="font-display text-heading-lg font-light text-ink">
                   Nothing Matches Those Filters
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-body-sm text-body-light">

@@ -27,7 +27,7 @@ export default function TrendingRail({ movies, onBook, onTrailer }) {
             </p>
             <h2
               id="trending-title"
-              className="mt-2 text-display-lg text-balance text-white"
+              className="mt-2 font-display text-display-lg font-light text-balance text-white"
             >
               This Week&rsquo;s Most Booked
             </h2>
@@ -60,7 +60,7 @@ export default function TrendingRail({ movies, onBook, onTrailer }) {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-canvas-dark via-canvas-dark/30 to-transparent"
                   />
-                  <span className="absolute left-3 top-3 inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-canvas-dark/70 px-1.5 text-caption-sm font-semibold text-white tabular-nums">
+                  <span className="absolute left-3 top-3 inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-canvas-dark/70 px-1.5 font-sans text-caption-sm font-semibold tabular-nums text-white">
                     {String(movie.rank).padStart(2, "0")}
                   </span>
                   <button
@@ -84,10 +84,10 @@ export default function TrendingRail({ movies, onBook, onTrailer }) {
                           </span>
                         ))}
                       </div>
-                      <h3 className="mt-2 truncate text-body-sm font-semibold text-white">
+                      <h3 className="mt-2 truncate font-display text-body-sm font-light text-white">
                         {movie.title}
                       </h3>
-                      <p className="mt-0.5 truncate text-caption-sm text-on-dark-mute">
+                      <p className="mt-0.5 truncate font-sans text-caption-sm tabular-nums text-on-dark-mute">
                         From {formatPrice(400)} · {movie.language}
                       </p>
                     </div>

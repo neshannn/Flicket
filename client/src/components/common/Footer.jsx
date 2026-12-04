@@ -93,7 +93,7 @@ export default function Footer() {
 
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h2 className="text-caption-sm font-semibold tracking-[0.14em] text-white uppercase">
+              <h2 className="font-sans text-caption-sm font-semibold tracking-[0.14em] text-white uppercase">
                 {column.title}
               </h2>
               <ul className="mt-4 flex flex-col gap-3">

@@ -63,7 +63,7 @@ export default function AdminOverview() {
       <p className="text-caption-sm tracking-[0.2em] text-mute-light uppercase">
         Admin Console
       </p>
-      <h1 className="mt-2 text-display-md text-balance text-ink">Overview</h1>
+      <h1 className="mt-2 font-display text-display-md font-light text-balance text-ink">Overview</h1>
       <p className="mt-3 max-w-xl text-body-sm text-body-light">
         Manage your auditoriums, catalogue and schedule. Every showtime seeds its
         full seat map automatically.
@@ -79,10 +79,10 @@ export default function AdminOverview() {
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-canvas-light text-primary">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="mt-5 text-heading-xl text-ink tabular-nums">
+            <span className="mt-5 font-sans text-heading-xl tabular-nums text-ink">
               {counts[key] ?? "—"}
             </span>
-            <span className="mt-1 text-heading-lg text-ink">{label}</span>
+            <span className="mt-1 font-display text-heading-lg font-light text-ink">{label}</span>
             <span className="mt-2 text-caption-md text-body-light">{description}</span>
           </Link>
         ))}

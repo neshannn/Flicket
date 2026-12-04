@@ -93,7 +93,7 @@ export default function ManageScreens() {
       <p className="text-caption-sm tracking-[0.2em] text-mute-light uppercase">
         Auditoriums
       </p>
-      <h1 className="mt-2 text-display-md text-balance text-ink">Manage Screens</h1>
+      <h1 className="mt-2 font-display text-display-md font-light text-balance text-ink">Manage Screens</h1>
       <p className="mt-3 max-w-xl text-body-sm text-body-light">
         Add auditoriums and preview the seat grid. Each row maps to a letter and
         each seat to a number when showtimes seed their seats.
@@ -112,7 +112,7 @@ export default function ManageScreens() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section className={cardClass}>
-          <h2 className="text-heading-lg text-ink">Add Auditorium</h2>
+          <h2 className="font-display text-heading-lg font-light text-ink">Add Auditorium</h2>
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
@@ -188,7 +188,7 @@ export default function ManageScreens() {
         </section>
 
         <section className={cardClass}>
-          <h2 className="text-heading-lg text-ink">Live Layout Preview</h2>
+          <h2 className="font-display text-heading-lg font-light text-ink">Live Layout Preview</h2>
           <div className="mt-5">
             <ScreenLayoutPreview
               totalRows={form.total_rows}
@@ -201,8 +201,8 @@ export default function ManageScreens() {
 
       <section className="mt-10">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-heading-lg text-ink">Auditoriums</h2>
-          <span className="text-caption-md text-mute-light tabular-nums">
+          <h2 className="font-display text-heading-lg font-light text-ink">Auditoriums</h2>
+          <span className="font-sans text-caption-md tabular-nums text-mute-light">
             {screens.length} total
           </span>
         </div>
@@ -218,15 +218,15 @@ export default function ManageScreens() {
             {screens.map((screen) => (
               <article key={screen.id} className="flex flex-col rounded-md bg-surface-card p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-heading-md text-ink">{screen.name}</h3>
+                  <h3 className="font-sans text-heading-md text-ink">{screen.name}</h3>
                   <span className="inline-flex shrink-0 items-center rounded-full bg-primary px-2.5 py-1 text-caption-sm text-white">
                     {screen.format}
                   </span>
                 </div>
-                <p className="mt-3 text-caption-md text-body-light">
+                <p className="mt-3 font-sans text-caption-md tabular-nums text-body-light">
                   {screen.total_rows} rows × {screen.seats_per_row} seats
                 </p>
-                <p className="text-caption-md text-mute-light tabular-nums">
+                <p className="font-sans text-caption-md tabular-nums text-mute-light">
                   {screen.total_rows * screen.seats_per_row} seats total
                 </p>
                 <div className="mt-5 flex justify-end">

@@ -25,7 +25,7 @@ export default function BookingModal({ selection, onClose }) {
             Secure Checkout
           </span>
 
-          <h2 id="booking-title" className="mt-4 text-heading-xl text-on-dark">
+          <h2 id="booking-title" className="mt-4 font-display text-heading-xl font-light text-on-dark">
             Book Tickets
           </h2>
           <p className="mt-1 text-body-sm text-body-dark">
@@ -74,7 +74,7 @@ export default function BookingModal({ selection, onClose }) {
                 </button>
                 <span
                   aria-live="polite"
-                  className="w-6 text-center text-button-md text-on-dark tabular-nums"
+                  className="w-6 text-center font-sans text-button-md tabular-nums text-on-dark"
                 >
                   {seatCount}
                 </span>
@@ -91,10 +91,10 @@ export default function BookingModal({ selection, onClose }) {
             </div>
 
             <div className="text-right">
-              <p className="text-caption-md text-on-dark-mute">
+              <p className="font-sans text-caption-md tabular-nums text-on-dark-mute">
                 {formatPrice(price)} × {seatCount}
               </p>
-              <p className="mt-1 text-heading-xl text-on-dark tabular-nums">
+              <p className="mt-1 font-sans text-heading-xl tabular-nums text-on-dark">
                 {formatPrice(total)}
               </p>
             </div>

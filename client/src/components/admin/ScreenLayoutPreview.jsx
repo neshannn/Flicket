@@ -12,10 +12,10 @@ export default function ScreenLayoutPreview({
   return (
     <div className="rounded-md bg-canvas-dark p-5 text-on-dark">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-caption-sm tracking-[0.16em] text-on-dark-mute uppercase">
+        <p className="font-sans text-caption-sm tracking-[0.16em] tabular-nums text-on-dark-mute uppercase">
           {format} · {rows} rows × {cols} seats
         </p>
-        <p className="text-caption-sm text-on-dark-mute tabular-nums">
+        <p className="font-sans text-caption-sm tabular-nums text-on-dark-mute">
           {totalSeats} seats
         </p>
       </div>

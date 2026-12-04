@@ -25,7 +25,7 @@ export default function DateStrip({ selected, onSelect }) {
             <span className="text-caption-sm tracking-[0.08em] uppercase">
               {date.isToday ? "Today" : date.weekday}
             </span>
-            <span className="mt-0.5 text-heading-md tabular-nums">
+            <span className="mt-0.5 font-sans text-heading-md tabular-nums">
               {date.day}
             </span>
             <span className="text-caption-sm tracking-[0.08em] uppercase">

@@ -14,7 +14,7 @@ export default function BlueCtaBand() {
           </p>
           <h2
             id="cta-title"
-            className="mt-3 text-display-md text-balance text-white"
+            className="mt-3 font-display text-display-md font-light text-balance text-white"
           >
             Reserve Your Seat in Seconds
           </h2>

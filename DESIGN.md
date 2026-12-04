@@ -2,7 +2,7 @@
 version: alpha
 name: playstation.com
 description: |
-  A three-surface marketing system organized around alternating black, white, and PlayStation Blue chapters that scroll past the viewer like a console launch trailer. Each section has a single editorial purpose — hero photography, console product render, PS Plus tier callout, news strip — and each owns one of three full-bleed canvas modes. The chrome is unusually quiet for a gaming brand: bright PlayStation Blue (`#0070d1`) carries every primary CTA as a fully-rounded pill, the proprietary SST face renders display copy at a signature weight 300 (light) for an airy, premium feel, and a crisp 8px-radius secondary card system carries product info on either canvas mode. The system never decorates — no gradient backgrounds on chrome, no atmospheric mesh, no drop shadows beyond a faint section-divide. Imagery does all the heavy lifting: console glamour shots, game key art, and PS Plus tier illustrations occupy 60-90% of every section, with copy compressed into a small editorial slot.
+  A three-surface marketing system organized around alternating black, white, and PlayStation Blue chapters that scroll past the viewer like a console launch trailer. Each section has a single editorial purpose — hero photography, console product render, PS Plus tier callout, news strip — and each owns one of three full-bleed canvas modes. The chrome is unusually quiet for a gaming brand: bright PlayStation Blue (`#0070d1`) carries every primary CTA as a fully-rounded pill, the Sora display face renders display copy at a signature weight 300 (light) for an airy, premium feel, Inter carries body and UI chrome, and a crisp 8px-radius secondary card system carries product info on either canvas mode. The system never decorates — no gradient backgrounds on chrome, no atmospheric mesh, no drop shadows beyond a faint section-divide. Imagery does all the heavy lifting: console glamour shots, game key art, and PS Plus tier illustrations occupy 60-90% of every section, with copy compressed into a small editorial slot.
 
 colors:
   primary: "#0070d1"
@@ -44,85 +44,85 @@ colors:
 
 typography:
   display-xl:
-    fontFamily: PlayStation SST
+    fontFamily: Sora
     fontSize: 54px
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: -0.1px
   display-lg:
-    fontFamily: PlayStation SST
+    fontFamily: Sora
     fontSize: 44px
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: 0.1px
   display-md:
-    fontFamily: PlayStation SST
+    fontFamily: Sora
     fontSize: 35px
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: 0
   heading-xl:
-    fontFamily: PlayStation SST
+    fontFamily: Sora
     fontSize: 28px
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: 0.1px
   heading-lg:
-    fontFamily: PlayStation SST
+    fontFamily: Sora
     fontSize: 22px
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: 0.1px
   heading-md:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 600
     lineHeight: 1
     letterSpacing: 0
   body-md:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0.1px
   body-strong:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 500
     lineHeight: 1.25
     letterSpacing: 0.4px
   body-sm:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0
   caption-md:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0
   caption-sm:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 12px
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0
   link-md:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0
   button-lg:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: 0.45px
   button-md:
-    fontFamily: PlayStation SST
+    fontFamily: Inter
     fontSize: 14px
     fontWeight: 700
     lineHeight: 1.25
@@ -320,15 +320,15 @@ components:
 
 PlayStation's marketing system reads like a console launch trailer scrolling past the viewer in chapters. Each section is a full-bleed band — pure black `{colors.canvas-dark}`, true white `{colors.canvas-light}`, or PlayStation Blue `{colors.primary}` — and each chapter owns one editorial moment: hero console photography, a games-coming-soon strip, the PlayStation Plus tier banner, the "30 Years of PlayStation" anniversary band, the news strip from the PlayStation Blog. There is no decorative chrome between chapters; the section background change IS the divider. Sections stack at `{spacing.section}` (96px) rhythm with the next band's color taking over the page edge-to-edge.
 
-The system has two distinct surface modes that alternate down the page: a **dark canvas mode** for editorial product moments (hero, "ON PLAYSTATION" band, marathon game pages) and a **light canvas mode** for utility surfaces (PS5 games listing, support pages, news index). Both modes use the same chrome vocabulary — fully-rounded `{rounded.full}` pill buttons, 8px-radius `{rounded.md}` cards, the proprietary PlayStation SST face — only the surface and on-surface colors change. The third surface mode is the **PlayStation Blue band** (`{colors.primary}` — `#0070d1`) reserved for the highest-priority moments: the Marathon launch CTA strip, the footer, and any "Action Required" banner.
+The system has two distinct surface modes that alternate down the page: a **dark canvas mode** for editorial product moments (hero, "ON PLAYSTATION" band, marathon game pages) and a **light canvas mode** for utility surfaces (PS5 games listing, support pages, news index). Both modes use the same chrome vocabulary — fully-rounded `{rounded.full}` pill buttons, 8px-radius `{rounded.md}` cards, the Sora + Inter type pairing — only the surface and on-surface colors change. The third surface mode is the **PlayStation Blue band** (`{colors.primary}` — `#0070d1`) reserved for the highest-priority moments: the Marathon launch CTA strip, the footer, and any "Action Required" banner.
 
-The typography is the system's most distinctive choice. PlayStation SST renders display headlines at **weight 300** (light) — unusual for a gaming brand that could easily reach for bold geometric display faces. The light weight gives the chrome an airy, almost editorial quality that lets the imagery speak; copy is information rather than decoration. Heading sizes drop in tight increments (54 → 44 → 35 → 28 → 22 → 18) and body settles at 18px with 1.5 line-height for comfortable long-form reading on support and games pages.
+The typography is the system's most distinctive choice. **Sora** renders display headlines at **weight 300** (light) — unusual for a gaming brand that could easily reach for bold geometric display faces — while **Inter** carries body copy and UI chrome at weights 400–700. The light display weight gives the chrome an airy, almost editorial quality that lets the imagery speak; copy is information rather than decoration. Heading sizes drop in tight increments (54 → 44 → 35 → 28 → 22 → 18) and body settles at 18px with 1.5 line-height for comfortable long-form reading on support and games pages.
 
 **Key Characteristics:**
 - Three-canvas chapter system: `{colors.canvas-dark}` (black), `{colors.canvas-light}` (white), `{colors.primary}` (PlayStation Blue) alternating down the page
 - PlayStation Blue (`{colors.primary}` — `#0070d1`) is the universal primary CTA — fully-rounded pill at `{rounded.full}` (9999px)
 - Commerce orange (`{colors.commerce}` — `#d53b00`) is the secondary CTA reserved for "Buy now" / "Pre-order" / store actions
-- PlayStation SST display tier renders at **weight 300** with -0.1px to +0.4px tracking — the brand's signature airy editorial voice
+- Sora display tier renders at **weight 300** with -0.1px to +0.1px tracking — the brand's signature airy editorial voice — while Inter carries body, captions, seat grid labels, and high-contrast pill buttons
 - 8px-radius (`{rounded.md}`) for product cards and feature panels; 4px-radius (`{rounded.sm}`) for inputs; pills (`{rounded.full}`) for every CTA
 - Game tiles, console renders, and PS Plus tier illustrations occupy 60-90% of each section — imagery does the storytelling
 - Color-block page rhythm (one observed band sequence): dark hero → light console showcase → dark "Great PS4 & PS5 games" rail → light "Discover PlayStation Plus" tier band → light "30 years of PlayStation" callout → dark "ON PLAYSTATION" band → light news strip → blue footer
@@ -379,38 +379,37 @@ The typography is the system's most distinctive choice. PlayStation SST renders 
 ## Typography
 
 ### Font Family
-- **PlayStation SST** is the proprietary brand sans-serif used across every text role on the site. It carries weights 300 (light), 400 (regular), 500 (medium), 600 (semibold), and 700 (bold), and falls back through `sst` → `Arial` → `Helvetica`. The brand's distinctive choice is using **weight 300 (light) for display headlines** — unusual for a gaming brand and the source of the system's editorial, airy character.
-- **SST** appears as a secondary cut for in-product surfaces, falling back to Helvetica → Arial.
+- **Sora** is the display and editorial sans used for the top five heading roles — `{typography.display-xl}`, `{typography.display-lg}`, `{typography.display-md}`, `{typography.heading-xl}`, and `{typography.heading-lg}`. It carries weights 300 (light), 400, 500, and 600, and falls back through `Sora` → `sans-serif`. The brand's distinctive choice is using **weight 300 (light) for display headlines** — unusual for a gaming brand and the source of the system's editorial, airy character.
+- **Inter** is the UI, body, and chrome sans used for `{typography.heading-md}`, `{typography.body-md}`, `{typography.body-strong}`, `{typography.body-sm}`, `{typography.caption-md}`, `{typography.caption-sm}`, `{typography.link-md}`, `{typography.button-lg}`, and `{typography.button-md}`. It carries weights 400, 500, 600, and 700, and falls back through `Inter` → `sans-serif`. Inter also renders the seat grid labels and high-contrast pill buttons, where clarity and tabular figures matter more than editorial voice.
 
 ### Hierarchy
 
-| Token | Size | Weight | Line Height | Letter Spacing | Use |
-|---|---|---|---|---|---|
-| `{typography.display-xl}` | 54px | 300 | 1.25 | -0.1px | Hero headline ("Discover all PS5 consoles and accessories") |
-| `{typography.display-lg}` | 44px | 300 | 1.25 | 0.1px | Section headline ("Great PS4 & PS5 games out now or coming soon") |
-| `{typography.display-md}` | 35px | 300 | 1.25 | 0 | Mid-section headline, game-page sub-hero |
-| `{typography.heading-xl}` | 28px | 300 | 1.25 | 0.1px | "30 Years of PlayStation" callout, in-band sub-heading |
-| `{typography.heading-lg}` | 22px | 300 | 1.25 | 0.1px | News card title, support category title |
-| `{typography.heading-md}` | 18px | 600 | 1 | 0 | Card label, navigation menu heading, in-product strong title |
-| `{typography.body-md}` | 18px | 400 | 1.5 | 0.1px | Body copy, paragraph text, support article body |
-| `{typography.body-strong}` | 18px | 500 | 1.25 | 0.4px | Inline emphasis, primary nav link, button label (large) |
-| `{typography.body-sm}` | 16px | 400 | 1.5 | 0 | Card description, secondary body |
-| `{typography.caption-md}` | 14px | 400 | 1.5 | 0 | Footer link, metadata, sub-nav text |
-| `{typography.caption-sm}` | 12px | 500 | 1.5 | 0 | Smallest utility text, badge label |
-| `{typography.link-md}` | 18px | 400 | 1.5 | 0 | Inline body-prose anchor link |
-| `{typography.button-lg}` | 18px | 700 | 1.25 | 0.45px | Primary CTA pill |
-| `{typography.button-md}` | 14px | 700 | 1.25 | 0.324px | Compact pill, filter chip, secondary CTA |
+| Token | Family | Size | Weight | Line Height | Letter Spacing | Use |
+|---|---|---|---|---|---|---|
+| `{typography.display-xl}` | Sora | 54px | 300 | 1.25 | -0.1px | Hero headline ("Discover all PS5 consoles and accessories") |
+| `{typography.display-lg}` | Sora | 44px | 300 | 1.25 | 0.1px | Section headline ("Great PS4 & PS5 games out now or coming soon") |
+| `{typography.display-md}` | Sora | 35px | 300 | 1.25 | 0 | Mid-section headline, game-page sub-hero |
+| `{typography.heading-xl}` | Sora | 28px | 300 | 1.25 | 0.1px | "30 Years of PlayStation" callout, in-band sub-heading |
+| `{typography.heading-lg}` | Sora | 22px | 300 | 1.25 | 0.1px | News card title, support category title |
+| `{typography.heading-md}` | Inter | 18px | 600 | 1 | 0 | Card label, navigation menu heading, in-product strong title |
+| `{typography.body-md}` | Inter | 18px | 400 | 1.5 | 0.1px | Body copy, paragraph text, support article body |
+| `{typography.body-strong}` | Inter | 18px | 500 | 1.25 | 0.4px | Inline emphasis, primary nav link, button label (large) |
+| `{typography.body-sm}` | Inter | 16px | 400 | 1.5 | 0 | Card description, secondary body |
+| `{typography.caption-md}` | Inter | 14px | 400 | 1.5 | 0 | Footer link, metadata, sub-nav text |
+| `{typography.caption-sm}` | Inter | 12px | 500 | 1.5 | 0 | Smallest utility text, badge label |
+| `{typography.link-md}` | Inter | 18px | 400 | 1.5 | 0 | Inline body-prose anchor link |
+| `{typography.button-lg}` | Inter | 18px | 700 | 1.25 | 0.45px | Primary CTA pill |
+| `{typography.button-md}` | Inter | 14px | 700 | 1.25 | 0.324px | Compact pill, filter chip, secondary CTA |
 
 ### Principles
-The hierarchy works on a 1.25-line-height ladder almost exclusively — even body sits at 1.5 instead of the typical 1.6 — which keeps long-form support pages tight and console showcases efficient. The weight contrast between display (300) and button (700) is dramatic: a single 18px chrome line might host a heavyweight CTA next to a feather-light 22px headline, giving the system its editorial gaming-magazine feel.
+The hierarchy works on a 1.25-line-height ladder almost exclusively — even body sits at 1.5 instead of the typical 1.6 — which keeps long-form support pages tight and console showcases efficient. The weight contrast between display (Sora 300) and button (Inter 700) is dramatic: a single 18px chrome line might host a heavyweight CTA next to a feather-light 22px headline, giving the system its editorial gaming-magazine feel. Showtimes, prices, seat labels, and numeric indicators always use Inter with tabular figures so columns stay aligned.
 
 ### Note on Font Substitutes
-PlayStation SST is proprietary. The closest open-source substitutes:
-- **Roboto Light (300)** for the display tier — its slightly looser letter-spacing matches SST's display optical fit.
-- **Inter** at weights 400/500/600 for body and chrome — the closest geometric sans match for SST's body cut.
-- **Source Sans Pro Light (300)** as an alternative for the display tier when Roboto reads too utilitarian.
+The system is built on an open-source pairing rather than a proprietary brand face:
+- **Sora** at weight 300 is the display and editorial tier. Its geometric, slightly technical letterforms give the airy headlines their premium gaming character, and it is loaded at weights 300/400/500/600.
+- **Inter** at weights 400/500/600/700 is the body, UI chrome, seat grid, and pill-CTA tier. Its high x-height and tabular figures keep metadata, showtime pills, and prices legible at small sizes.
 
-When substituting, preserve the +0.1px to +0.45px tracking on display and button tiers — the spacing is part of what makes PlayStation SST feel premium at the light weight.
+When composing the pairing, keep display tracking within -0.1px to +0.1px and preserve the +0.1px to +0.45px tracking on body and button tiers — the spacing is part of what makes the light Sora display weight feel premium next to Inter's denser chrome.
 
 ## Layout
 
@@ -596,7 +595,7 @@ The radius vocabulary works on a 4 / 8 / pill rhythm for chrome with structural 
 ### Do
 - Reserve `{colors.primary}` (PlayStation Blue) for primary CTAs and the footer surface only. The blue band is precious — at most one full-bleed blue band per page.
 - Reserve `{colors.commerce}` (orange) for store/buy/pre-order CTAs only. It is never used on marketing chrome or hero pills.
-- Use PlayStation SST at weight 300 for display headings (54 / 44 / 35 / 28 / 22). The light weight is the brand voice.
+- Use Sora at weight 300 for display headings (54 / 44 / 35 / 28 / 22). The light weight is the brand voice; let Inter handle body, captions, seat labels, and pill CTAs.
 - Stack content sections at `{spacing.section}` (96px) rhythm with the next band's surface color taking over the page edge-to-edge — no decorative dividers between bands.
 - Use `{rounded.full}` (9999px) on every CTA pill and `{rounded.md}` (8px) on every product card. The two-radius vocabulary is the entire shape system aside from inputs.
 - Pair full-bleed game key art and console renders inside dark or light bands; let imagery occupy 60-90% of the band's vertical height.
@@ -606,7 +605,7 @@ The radius vocabulary works on a 4 / 8 / pill rhythm for chrome with structural 
 - Don't introduce drop shadows on resting cards. The system is flat-on-canvas; cards lift only on press.
 - Don't replace `{colors.primary}` with another shade of blue. The brand blue is precise — `#0070d1` for default and `#0064b7` for pressed.
 - Don't use `{colors.commerce}` (orange) on marketing/hero CTAs. It's reserved exclusively for store actions.
-- Don't introduce a sans-serif body font, italic, or monospace style. PlayStation SST carries every text role.
+- Don't introduce a third typeface, italic, or monospace style. Sora carries display and headings; Inter carries body, UI chrome, seat grid labels, and pill CTAs.
 - Don't soften pill geometry. CTAs are always `{rounded.full}` — no medium-radius buttons.
 - Don't use the gold PS Plus gradient on anything that isn't the PS Plus banner. It is a tier-specific brand asset.
 - Don't put a gradient on chrome. The only allowed gradient is the gold PS Plus accent and the soft top-to-bottom darkening of the "ON PLAYSTATION" band.

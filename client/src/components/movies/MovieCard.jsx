@@ -43,7 +43,7 @@ function ShowtimePill({ movie, showtime, onBook }) {
     >
       <span className="flex flex-col">
         <span className="flex items-baseline gap-2">
-          <span className="text-[13px] font-semibold whitespace-nowrap">
+          <span className="font-sans text-[13px] font-semibold tabular-nums whitespace-nowrap">
             {showtime.time}
           </span>
           <span className="text-[11px] font-medium text-mute-light">
@@ -51,7 +51,7 @@ function ShowtimePill({ movie, showtime, onBook }) {
           </span>
         </span>
         <span
-          className={`flex items-center gap-1.5 text-[11px] font-medium ${occupancy.text}`}
+          className={`flex items-center gap-1.5 font-sans text-[11px] font-medium tabular-nums ${occupancy.text}`}
         >
           <span
             aria-hidden="true"
@@ -115,7 +115,7 @@ export default function MovieCard({
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-heading-lg text-balance text-ink">{movie.title}</h3>
+        <h3 className="font-display text-heading-lg font-light text-balance text-ink">{movie.title}</h3>
         <p className="mt-1 text-caption-md text-mute-light">
           {movie.genre} · {movie.language} · {formatDuration(movie.durationMinutes)}
         </p>
@@ -128,7 +128,7 @@ export default function MovieCard({
             <p className="text-caption-sm tracking-[0.12em] text-mute-light uppercase">
               In Cinemas
             </p>
-            <p className="mt-1 text-body-sm font-semibold text-ink">
+            <p className="mt-1 font-sans text-body-sm font-semibold tabular-nums text-ink">
               {releaseDate}
             </p>
           </div>
@@ -148,7 +148,7 @@ export default function MovieCard({
                   />
                 ))}
                 {remaining > 0 ? (
-                  <span className="inline-flex h-11 items-center rounded-full border border-hairline-light px-3 text-caption-sm text-mute-light">
+                  <span className="inline-flex h-11 items-center rounded-full border border-hairline-light px-3 font-sans text-caption-sm tabular-nums text-mute-light">
                     +{remaining} more
                   </span>
                 ) : null}

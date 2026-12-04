@@ -149,7 +149,7 @@ export default function ManageMovies() {
       <p className="text-caption-sm tracking-[0.2em] text-mute-light uppercase">
         Catalogue
       </p>
-      <h1 className="mt-2 text-display-md text-balance text-ink">Manage Movies</h1>
+      <h1 className="mt-2 font-display text-display-md font-light text-balance text-ink">Manage Movies</h1>
       <p className="mt-3 max-w-xl text-body-sm text-body-light">
         Add films, update their status and keep the public catalogue current.
       </p>
@@ -167,7 +167,7 @@ export default function ManageMovies() {
 
       <section className={`mt-8 ${cardClass}`}>
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-heading-lg text-ink">
+          <h2 className="font-display text-heading-lg font-light text-ink">
             {editingId ? "Edit Movie" : "Add Movie"}
           </h2>
           {editingId ? (
@@ -309,8 +309,8 @@ export default function ManageMovies() {
 
       <section className="mt-10">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-heading-lg text-ink">Catalogue</h2>
-          <span className="text-caption-md text-mute-light tabular-nums">
+          <h2 className="font-display text-heading-lg font-light text-ink">Catalogue</h2>
+          <span className="font-sans text-caption-md tabular-nums text-mute-light">
             {movies.length} total
           </span>
         </div>
@@ -342,7 +342,7 @@ export default function ManageMovies() {
 
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="line-clamp-2 text-heading-md text-ink">
+                    <h3 className="line-clamp-2 font-sans text-heading-md text-ink">
                       {movie.title}
                     </h3>
                     <span

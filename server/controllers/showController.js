@@ -175,3 +175,175 @@ export const deleteShow = async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 };
+
+export const getShowSeats = async (req, res) => {
+  const showId = req.params.id;
+
+  try {
+    await pool.query(
+      `UPDATE show_seats
+       SET status = 'available', locked_by = NULL, locked_until = NULL
+       WHERE show_id = ? AND status = 'locked' AND locked_until < NOW()`,
+      [showId]
+    );
+
+    const [showRows] = await pool.query(
+      `SELECT
+         sh.id,
+         sh.movie_id,
+         sh.screen_id,
+         DATE_FORMAT(sh.show_date, '%Y-%m-%d') AS show_date,
+         TIME_FORMAT(sh.start_time, '%H:%i:%s') AS start_time,
+         TIME_FORMAT(sh.end_time, '%H:%i:%s') AS end_time,
+         sh.ticket_price,
+         m.title,
+         m.poster_url,
+         m.duration_minutes,
+         m.genre,
+         m.language,
+         sc.name AS screen_name,
+         sc.format,
+         sc.total_rows,
+         sc.seats_per_row
+       FROM shows sh
+       JOIN movies m ON m.id = sh.movie_id
+       JOIN screens sc ON sc.id = sh.screen_id
+       WHERE sh.id = ?`,
+      [showId]
+    );
+
+    if (showRows.length === 0) {
+      return res.status(404).json({ message: 'Show not found' });
+    }
+
+    const [seats] = await pool.query(
+      `SELECT id, seat_label, status, locked_by, locked_until
+       FROM show_seats
+       WHERE show_id = ?
+       ORDER BY LEFT(seat_label, 1) ASC, CAST(SUBSTRING(seat_label, 2) AS UNSIGNED) ASC`,
+      [showId]
+    );
+
+    res.json({ show: showRows[0], seats });
+  } catch (error) {
+    console.error('Get show seats error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+export const lockSeats = async (req, res) => {
+  const showId = req.params.id;
+  const userId = req.user.id;
+  const { seat_labels } = req.body;
+
+  const isValidLabels =
+    Array.isArray(seat_labels) &&
+    seat_labels.length > 0 &&
+    seat_labels.length <= 10 &&
+    seat_labels.every((label) => typeof label === 'string' && label.trim() !== '');
+
+  if (!isValidLabels) {
+    return res.status(400).json({
+      message: 'seat_labels must be a non-empty array of up to 10 seat labels',
+    });
+  }
+
+  const seatLabels = [...new Set(seat_labels.map((label) => label.trim()))];
+
+  let conn;
+  try {
+    conn = await pool.getConnection();
+    await conn.beginTransaction();
+
+    await conn.query(
+      `UPDATE show_seats
+       SET status = 'available', locked_by = NULL, locked_until = NULL
+       WHERE show_id = ? AND seat_label IN (?) AND status = 'locked' AND locked_until < NOW()`,
+      [showId, seatLabels]
+    );
+
+    const [seats] = await conn.query(
+      `SELECT id, seat_label, status, locked_by, locked_until
+       FROM show_seats
+       WHERE show_id = ? AND seat_label IN (?)
+       FOR UPDATE`,
+      [showId, seatLabels]
+    );
+
+    const seatByLabel = new Map(seats.map((seat) => [seat.seat_label, seat]));
+
+    const unavailableSeats = seatLabels.filter((label) => {
+      const seat = seatByLabel.get(label);
+      if (!seat) return true;
+      if (seat.status === 'available') return false;
+      if (seat.status === 'locked' && Number(seat.locked_by) === Number(userId)) return false;
+      return true;
+    });
+
+    if (unavailableSeats.length > 0) {
+      await conn.rollback();
+      return res.status(409).json({
+        message: 'One or more selected seats are no longer available.',
+        unavailableSeats,
+      });
+    }
+
+    await conn.query(
+      `UPDATE show_seats
+       SET status = 'locked', locked_by = ?, locked_until = DATE_ADD(NOW(), INTERVAL 5 MINUTE)
+       WHERE show_id = ? AND seat_label IN (?)`,
+      [userId, showId, seatLabels]
+    );
+
+    await conn.commit();
+
+    const [[showRow]] = await conn.query('SELECT ticket_price FROM shows WHERE id = ?', [showId]);
+    const [[lockRow]] = await conn.query(
+      `SELECT MAX(locked_until) AS locked_until
+       FROM show_seats
+       WHERE show_id = ? AND seat_label IN (?)`,
+      [showId, seatLabels]
+    );
+
+    const ticketPrice = Number(showRow?.ticket_price ?? 0);
+    const totalAmount = Number((ticketPrice * seatLabels.length).toFixed(2));
+
+    res.json({
+      message: 'Seats locked for 5 minutes.',
+      locked_seats: seatLabels,
+      locked_until: lockRow?.locked_until ?? null,
+      total_amount: totalAmount,
+    });
+  } catch (error) {
+    if (conn) {
+      try {
+        await conn.rollback();
+      } catch (rollbackError) {
+        console.error('Lock seats rollback error:', rollbackError);
+      }
+    }
+    console.error('Lock seats error:', error);
+    res.status(500).json({ message: 'Server error' });
+  } finally {
+    if (conn) conn.release();
+  }
+};
+
+export const releaseSeats = async (req, res) => {
+  const showId = req.params.id;
+  const userId = req.user.id;
+
+  try {
+    await pool.query(
+      `UPDATE show_seats
+       SET status = 'available', locked_by = NULL, locked_until = NULL
+       WHERE show_id = ? AND locked_by = ? AND status = 'locked'`,
+      [showId, userId]
+    );
+
+    res.json({ message: 'Seats released.' });
+  } catch (error) {
+    console.error('Release seats error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+};

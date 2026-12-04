@@ -44,7 +44,7 @@ export default function SpotlightHero({ movie, onBook, onTrailer }) {
 
           <h1
             id="hero-title"
-            className="mt-4 text-display-xl text-balance text-white"
+            className="mt-4 font-display text-display-xl font-light text-balance text-white"
           >
             {movie.title}
           </h1>
@@ -80,7 +80,7 @@ export default function SpotlightHero({ movie, onBook, onTrailer }) {
 
           <p className="mt-6 text-caption-md text-on-dark-mute">
             Tickets from{" "}
-            <span className="font-semibold text-white">
+            <span className="font-sans font-semibold tabular-nums text-white">
               {formatPrice(400)}
             </span>{" "}
             · Audi 1 · IMAX Laser

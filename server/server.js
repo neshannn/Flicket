@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.js';
 import screenRoutes from './routes/screenRoutes.js';
 import movieRoutes from './routes/movieRoutes.js';
 import showRoutes from './routes/showRoutes.js';
+import { startLockSweeper } from './utils/lockSweeper.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -103,6 +104,7 @@ initDb()
   .then(() => {
     app.listen(PORT, () => {
       console.log(`Flicket server running on port ${PORT}`);
+      startLockSweeper();
     });
   })
   .catch((error) => {

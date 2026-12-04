@@ -39,7 +39,7 @@ export default function TrailerModal({ movie, onClose }) {
 
             <h2
               id="trailer-title"
-              className="mt-3 text-heading-xl text-on-dark"
+              className="mt-3 font-display text-heading-xl font-light text-on-dark"
             >
               {movie.title}
             </h2>

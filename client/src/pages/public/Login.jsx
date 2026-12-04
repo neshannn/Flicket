@@ -23,7 +23,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-canvas-light">
       <div className="w-full max-w-md px-6">
-        <h1 className="text-2xl font-bold text-ink mb-6">Sign In</h1>
+        <h1 className="mb-6 font-display text-2xl font-light text-ink">Sign In</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm text-mute-light mb-1">Email</label>

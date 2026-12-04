@@ -42,7 +42,7 @@ export default function AuditoriumSection() {
           </p>
           <h2
             id="auditoriums-title"
-            className="mt-2 text-display-md text-balance text-ink"
+            className="mt-2 font-display text-display-md font-light text-balance text-ink"
           >
             Three Ways to Disappear Into a Story
           </h2>
@@ -66,8 +66,8 @@ export default function AuditoriumSection() {
                   {format}
                 </span>
               </div>
-              <h3 className="mt-6 text-heading-lg text-ink">{name}</h3>
-              <p className="mt-1 text-caption-sm tracking-[0.12em] text-mute-light uppercase">
+              <h3 className="mt-6 font-display text-heading-lg font-light text-ink">{name}</h3>
+              <p className="mt-1 font-sans text-caption-sm tracking-[0.12em] tabular-nums text-mute-light uppercase">
                 {room}
               </p>
               <p className="mt-3 text-body-sm text-body-light">{copy}</p>
@@ -100,7 +100,7 @@ export default function AuditoriumSection() {
                 <QrCode className="h-4 w-4 text-gold-start" aria-hidden="true" />
                 Instant E-Tickets
               </span>
-              <h3 className="mt-3 text-heading-xl text-white">
+              <h3 className="mt-3 font-display text-heading-xl font-light text-white">
                 Scan. Pay. Watch.
               </h3>
               <p className="mt-3 text-body-md text-body-dark">

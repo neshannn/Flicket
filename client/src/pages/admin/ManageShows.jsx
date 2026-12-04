@@ -154,7 +154,7 @@ export default function ManageShows() {
       <p className="text-caption-sm tracking-[0.2em] text-mute-light uppercase">
         Scheduling
       </p>
-      <h1 className="mt-2 text-display-md text-balance text-ink">Manage Showtimes</h1>
+      <h1 className="mt-2 font-display text-display-md font-light text-balance text-ink">Manage Showtimes</h1>
       <p className="mt-3 max-w-xl text-body-sm text-body-light">
         Every showtime reserves its slot plus a {CLEANING_BUFFER}-minute cleaning
         buffer and automatically seeds the full seat map.
@@ -194,7 +194,7 @@ export default function ManageShows() {
       <section className={`mt-8 ${cardClass}`}>
         <div className="flex items-center gap-2">
           <CalendarClock className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h2 className="text-heading-lg text-ink">Schedule a Show</h2>
+          <h2 className="font-display text-heading-lg font-light text-ink">Schedule a Show</h2>
         </div>
 
         {cannotSchedule ? (
@@ -291,7 +291,7 @@ export default function ManageShows() {
           <div>
             <span className={labelClass}>Auto End Time</span>
             <div className="flex h-11 items-center justify-between gap-2 rounded-sm border border-dashed border-ash-light bg-canvas-light px-4">
-              <span className="text-body-sm text-ink tabular-nums">
+              <span className="font-sans text-body-sm tabular-nums text-ink">
                 {computedEndTime ? formatTimeLabel(computedEndTime) : "—"}
               </span>
               <span className="text-caption-sm text-mute-light">
@@ -314,8 +314,8 @@ export default function ManageShows() {
 
       <section className="mt-10">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-heading-lg text-ink">Active Schedule</h2>
-          <span className="text-caption-md text-mute-light tabular-nums">
+          <h2 className="font-display text-heading-lg font-light text-ink">Active Schedule</h2>
+          <span className="font-sans text-caption-md tabular-nums text-mute-light">
             {shows.length} showtimes
           </span>
         </div>
@@ -331,8 +331,8 @@ export default function ManageShows() {
             {groupedShows.map(([date, items]) => (
               <div key={date} className="overflow-hidden rounded-md bg-surface-card">
                 <div className="flex items-center justify-between gap-4 border-b border-hairline-light px-5 py-3">
-                  <h3 className="text-heading-md text-ink">{formatDateLabel(date)}</h3>
-                  <span className="text-caption-sm text-mute-light">
+                  <h3 className="font-sans text-heading-md text-ink">{formatDateLabel(date)}</h3>
+                  <span className="font-sans text-caption-sm tabular-nums text-mute-light">
                     {items.length} {items.length === 1 ? "show" : "shows"}
                   </span>
                 </div>
@@ -353,7 +353,7 @@ export default function ManageShows() {
                     <tbody>
                       {items.map((show) => (
                         <tr key={show.id} className="border-t border-hairline-light">
-                          <td className="whitespace-nowrap px-5 py-3 text-caption-md text-ink tabular-nums">
+                          <td className="whitespace-nowrap px-5 py-3 font-sans text-caption-md tabular-nums text-ink">
                             {formatTimeLabel(show.start_time)} –{" "}
                             {formatTimeLabel(show.end_time)}
                           </td>
@@ -368,10 +368,10 @@ export default function ManageShows() {
                               {show.screen_format}
                             </span>
                           </td>
-                          <td className="whitespace-nowrap px-5 py-3 text-caption-md text-ink tabular-nums">
+                          <td className="whitespace-nowrap px-5 py-3 font-sans text-caption-md tabular-nums text-ink">
                             {formatPrice(show.ticket_price)}
                           </td>
-                          <td className="whitespace-nowrap px-5 py-3 text-caption-md text-body-light tabular-nums">
+                          <td className="whitespace-nowrap px-5 py-3 font-sans text-caption-md tabular-nums text-body-light">
                             {show.available_seats} available
                           </td>
                           <td className="px-5 py-3 text-right">
