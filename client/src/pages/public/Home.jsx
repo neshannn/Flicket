@@ -18,7 +18,6 @@ import {
   getShowtimesFor,
   movies as fallbackMovies,
   showDates,
-  spotlightMovie as fallbackSpotlightMovie,
 } from "../../data/mockMovies";
 import api from "../../services/api";
 
@@ -78,7 +77,7 @@ function buildApiCatalog(apiMovies, apiShows) {
     return {
       id: String(movie.id),
       title: movie.title,
-      tagline: movie.description ? movie.description.slice(0, 90) : "",
+      tagline: "",
       description: movie.description || "",
       genre: movie.genre || "Uncategorized",
       language: movie.language || "—",
@@ -177,21 +176,21 @@ export default function Home() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [isSearching, query]);
 
-  const spotlightMovie =
-    catalogMovies.find((movie) => movie.spotlight) ??
-    catalogMovies.find((movie) => movie.status === "now_showing") ??
-    catalogMovies[0] ??
-    fallbackSpotlightMovie;
+  const heroMovies = useMemo(() => {
+    const nowShowing = catalogMovies.filter(
+      (movie) => movie.status === "now_showing"
+    );
+    const rest = catalogMovies.filter(
+      (movie) => movie.status !== "now_showing"
+    );
+
+    return [...nowShowing, ...rest].slice(0, 10);
+  }, [catalogMovies]);
 
   const trendingMovies = useMemo(
     () => catalogMovies.filter((movie) => movie.status === "now_showing").slice(0, 8),
     [catalogMovies]
   );
-
-  const spotlightShowtime =
-    spotlightMovie?.showtimes?.find((show) => show.occupancy !== "sold_out") ??
-    spotlightMovie?.showtimes?.[0] ??
-    null;
 
   const notify = (message) => {
     window.clearTimeout(toastTimer.current);
@@ -272,9 +271,9 @@ export default function Home() {
 
       <main id="main-content">
         <SpotlightHero
-          movie={spotlightMovie}
-          onBook={() => openBooking(spotlightMovie, spotlightShowtime)}
-          onTrailer={() => setTrailerMovie(spotlightMovie)}
+          movies={heroMovies}
+          onBook={openBooking}
+          onTrailer={setTrailerMovie}
         />
 
         <section
