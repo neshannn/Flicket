@@ -1,14 +1,48 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronDown, LogOut, Menu, X } from "lucide-react";
 import Container from "./Container";
+import SearchBar from "./SearchBar";
 import { useAuth } from "../../context/AuthContext";
+import { movies as fallbackMovies } from "../../data/mockMovies";
+import api from "../../services/api";
+import { MovieSearchTrie } from "../../utils/movieSearchTrie";
 
 const NAV_LINKS = [
   { label: "Movies", href: "#movies" },
   { label: "Showtimes", href: "#showtimes" },
   { label: "Auditoriums", href: "#auditoriums" },
 ];
+
+function normalizeSearchMovies(rawMovies, rawShows) {
+  const formatsByMovie = new Map();
+
+  (rawShows ?? []).forEach((show) => {
+    if (show?.movie_id == null) return;
+    const formats = formatsByMovie.get(show.movie_id) ?? new Set();
+    if (show.screen_format) formats.add(show.screen_format);
+    formatsByMovie.set(show.movie_id, formats);
+  });
+
+  return rawMovies.map((movie) => {
+    const derivedFormats = [...(formatsByMovie.get(movie.id) ?? [])];
+    const formats =
+      derivedFormats.length > 0
+        ? derivedFormats
+        : Array.isArray(movie.formats) && movie.formats.length > 0
+          ? movie.formats
+          : ["2D"];
+
+    return {
+      ...movie,
+      posterUrl:
+        movie.poster_url ??
+        movie.posterUrl ??
+        `https://picsum.photos/seed/movie-${movie.id}-poster/80/120`,
+      formats,
+    };
+  });
+}
 
 const linkFocus =
   "focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark focus-visible:outline-none rounded-full";
@@ -19,9 +53,53 @@ const navLinkBase =
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [searchParams] = useSearchParams();
+  const queryParam = searchParams.get("q") ?? "";
+  const [searchTerm, setSearchTerm] = useState(queryParam);
+  const [syncedQueryParam, setSyncedQueryParam] = useState(queryParam);
+  const [searchMovies, setSearchMovies] = useState(fallbackMovies);
   const profileRef = useRef(null);
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const searchTrie = useMemo(
+    () => new MovieSearchTrie(searchMovies),
+    [searchMovies]
+  );
+
+  if (queryParam !== syncedQueryParam) {
+    setSyncedQueryParam(queryParam);
+    setSearchTerm(queryParam);
+  }
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadSearchMovies() {
+      try {
+        const [moviesRes, showsRes] = await Promise.all([
+          api.get("/movies"),
+          api.get("/shows"),
+        ]);
+
+        if (
+          active &&
+          Array.isArray(moviesRes.data) &&
+          moviesRes.data.length > 0
+        ) {
+          setSearchMovies(
+            normalizeSearchMovies(moviesRes.data, showsRes.data)
+          );
+        }
+      } catch {
+        // fall back to the bundled catalogue when the API is unavailable
+      }
+    }
+
+    loadSearchMovies();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!profileOpen) return undefined;
@@ -47,6 +125,19 @@ export default function Navbar() {
     logout();
     setProfileOpen(false);
     setMenuOpen(false);
+    navigate("/");
+  };
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+    const term = searchTerm.trim();
+    setMenuOpen(false);
+    setProfileOpen(false);
+    navigate(term ? `/?q=${encodeURIComponent(term)}` : "/");
+  };
+
+  const handleSearchClear = () => {
+    setSearchTerm("");
     navigate("/");
   };
 
@@ -90,6 +181,20 @@ export default function Navbar() {
             </Link>
           </nav>
         </div>
+
+        <SearchBar
+          id="navbar-search"
+          value={searchTerm}
+          onChange={setSearchTerm}
+          onSubmit={handleSearchSubmit}
+          onClear={handleSearchClear}
+          onNavigate={() => {
+            setMenuOpen(false);
+            setProfileOpen(false);
+          }}
+          trie={searchTrie}
+          className="hidden w-56 shrink lg:block xl:w-72"
+        />
 
         <div className="hidden items-center gap-2 lg:flex">
           {user ? (
@@ -209,6 +314,21 @@ export default function Navbar() {
           className="border-t border-hairline-dark bg-canvas-dark lg:hidden"
         >
           <Container className="flex flex-col gap-1 py-4">
+            <SearchBar
+              id="navbar-search-mobile"
+              value={searchTerm}
+              onChange={setSearchTerm}
+              onSubmit={handleSearchSubmit}
+              onClear={handleSearchClear}
+              onNavigate={() => {
+                setMenuOpen(false);
+                setProfileOpen(false);
+              }}
+              trie={searchTrie}
+              variant="dark"
+              size="comfortable"
+              className="mb-2"
+            />
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}

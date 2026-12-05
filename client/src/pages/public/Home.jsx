@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Navbar from "../../components/common/Navbar";
 import Footer from "../../components/common/Footer";
 import Container from "../../components/common/Container";
@@ -127,6 +127,9 @@ function FilterGroup({ label, options, value, onChange }) {
 
 export default function Home() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = (searchParams.get("q") ?? "").trim();
+  const isSearching = query.length > 0;
   const [status, setStatus] = useState("now_showing");
   const [dateIso, setDateIso] = useState(showDates[0].iso);
   const [format, setFormat] = useState("All");
@@ -167,6 +170,13 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isSearching) return;
+    document
+      .getElementById("movies")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [isSearching, query]);
+
   const spotlightMovie =
     catalogMovies.find((movie) => movie.spotlight) ??
     catalogMovies.find((movie) => movie.status === "now_showing") ??
@@ -203,15 +213,38 @@ export default function Home() {
     setLanguage("All");
   };
 
+  const clearSearch = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete("q");
+    setSearchParams(next, { replace: true });
+  };
+
   const catalog = useMemo(() => {
+    const needle = query.toLowerCase();
+
     return catalogMovies.filter((movie) => {
-      if (movie.status !== status) return false;
+      if (needle) {
+        const haystack = [
+          movie.title,
+          movie.genre,
+          movie.language,
+          movie.description,
+          ...(movie.formats ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        if (!haystack.includes(needle)) return false;
+      } else if (movie.status !== status) {
+        return false;
+      }
+
       if (genre !== "All" && movie.genre !== genre) return false;
       if (language !== "All" && movie.language !== language) return false;
       if (format !== "All" && !movie.formats.includes(format)) return false;
       return true;
     });
-  }, [catalogMovies, status, genre, language, format]);
+  }, [catalogMovies, status, genre, language, format, query]);
 
   const openBooking = (movie, showtime) => {
     if (showtime?.showId) {
@@ -253,53 +286,71 @@ export default function Home() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="text-caption-sm tracking-[0.2em] text-mute-light uppercase">
-                  In Cinemas Now
+                  {isSearching ? "Search" : "In Cinemas Now"}
                 </p>
                 <h2
                   id="catalog-title"
                   className="mt-2 font-display text-display-lg font-light text-balance text-ink"
                 >
-                  {status === "now_showing" ? "Now Showing" : "Coming Soon"}
+                  {isSearching
+                    ? "Search Results"
+                    : status === "now_showing"
+                      ? "Now Showing"
+                      : "Coming Soon"}
                 </h2>
                 <p className="mt-3 max-w-xl text-body-sm text-body-light">
-                  {status === "now_showing"
-                    ? "Seven days of programming across IMAX Laser, 3D Dolby Atmos and Standard 2D. Filter once, then jump straight into seat selection."
-                    : "Lock in the films ahead of release and set a reminder so you are first into the seat map."}
+                  {isSearching
+                    ? `${catalog.length} ${
+                        catalog.length === 1 ? "film" : "films"
+                      } matching “${query}” across Now Showing and Coming Soon.`
+                    : status === "now_showing"
+                      ? "Seven days of programming across IMAX Laser, 3D Dolby Atmos and Standard 2D. Filter once, then jump straight into seat selection."
+                      : "Lock in the films ahead of release and set a reminder so you are first into the seat map."}
                 </p>
               </div>
 
-              <div
-                role="group"
-                aria-label="Choose listing"
-                className="inline-flex rounded-full bg-surface-soft p-1"
-              >
+              {isSearching ? (
                 <button
                   type="button"
-                  onClick={() => setStatus("now_showing")}
-                  aria-pressed={status === "now_showing"}
-                  className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-button-md transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-soft focus-visible:outline-none ${
-                    status === "now_showing"
-                      ? "bg-canvas-light text-ink ring-1 ring-ink/10"
-                      : "text-ink/60 hover:text-ink"
-                  }`}
+                  onClick={clearSearch}
+                  className="inline-flex h-10 items-center rounded-full border border-ash-light px-5 text-button-md text-ink transition-colors duration-150 hover:border-ink focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-light focus-visible:outline-none"
                 >
-                  Now Showing
-                  <span className="font-sans text-caption-sm tabular-nums text-primary">{nowCount}</span>
+                  Clear Search
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setStatus("coming_soon")}
-                  aria-pressed={status === "coming_soon"}
-                  className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-button-md transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-soft focus-visible:outline-none ${
-                    status === "coming_soon"
-                      ? "bg-canvas-light text-ink ring-1 ring-ink/10"
-                      : "text-ink/60 hover:text-ink"
-                  }`}
+              ) : (
+                <div
+                  role="group"
+                  aria-label="Choose listing"
+                  className="inline-flex rounded-full bg-surface-soft p-1"
                 >
-                  Coming Soon
-                  <span className="font-sans text-caption-sm tabular-nums text-primary">{soonCount}</span>
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("now_showing")}
+                    aria-pressed={status === "now_showing"}
+                    className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-button-md transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-soft focus-visible:outline-none ${
+                      status === "now_showing"
+                        ? "bg-canvas-light text-ink ring-1 ring-ink/10"
+                        : "text-ink/60 hover:text-ink"
+                    }`}
+                  >
+                    Now Showing
+                    <span className="font-sans text-caption-sm tabular-nums text-primary">{nowCount}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("coming_soon")}
+                    aria-pressed={status === "coming_soon"}
+                    className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-button-md transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-soft focus-visible:outline-none ${
+                      status === "coming_soon"
+                        ? "bg-canvas-light text-ink ring-1 ring-ink/10"
+                        : "text-ink/60 hover:text-ink"
+                    }`}
+                  >
+                    Coming Soon
+                    <span className="font-sans text-caption-sm tabular-nums text-primary">{soonCount}</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             <div
@@ -362,18 +413,26 @@ export default function Home() {
             ) : (
               <div className="mt-8 rounded-md border border-hairline-light bg-surface-card p-12 text-center">
                 <h3 className="font-display text-heading-lg font-light text-ink">
-                  Nothing Matches Those Filters
+                  {isSearching ? "No Films Found" : "Nothing Matches Those Filters"}
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-body-sm text-body-light">
-                  Try a different date, screen format, genre or language — or
-                  reset to see every film in this listing.
+                  {isSearching
+                    ? `We could not find anything matching “${query}”. Try a different title, genre or language.`
+                    : "Try a different date, screen format, genre or language — or reset to see every film in this listing."}
                 </p>
                 <button
                   type="button"
-                  onClick={resetFilters}
+                  onClick={
+                    isSearching
+                      ? () => {
+                          clearSearch();
+                          resetFilters();
+                        }
+                      : resetFilters
+                  }
                   className="mt-6 inline-flex h-11 items-center rounded-full bg-primary px-6 text-button-md text-white transition-colors duration-150 hover:bg-primary-pressed focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:outline-none"
                 >
-                  Reset Filters
+                  {isSearching ? "Clear Search" : "Reset Filters"}
                 </button>
               </div>
             )}
