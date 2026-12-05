@@ -49,6 +49,10 @@ export const getMovieById = async (req, res) => {
          DATE_FORMAT(s.show_date, '%Y-%m-%d') AS show_date,
          TIME_FORMAT(s.start_time, '%H:%i:%s') AS start_time,
          TIME_FORMAT(s.end_time, '%H:%i:%s') AS end_time,
+         DATE_FORMAT(
+           COALESCE(s.booking_deadline, TIMESTAMP(s.show_date, s.start_time)),
+           '%Y-%m-%d %H:%i:%s'
+         ) AS booking_deadline,
          s.ticket_price,
          sc.id AS screen_id,
          sc.name AS screen_name,
@@ -56,7 +60,7 @@ export const getMovieById = async (req, res) => {
        FROM shows s
        JOIN screens sc ON sc.id = s.screen_id
        WHERE s.movie_id = ?
-         AND (s.show_date > CURDATE() OR (s.show_date = CURDATE() AND s.start_time >= CURTIME()))
+         AND COALESCE(s.booking_deadline, TIMESTAMP(s.show_date, s.start_time)) > NOW()
        ORDER BY s.show_date ASC, s.start_time ASC`,
       [req.params.id]
     );

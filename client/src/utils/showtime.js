@@ -40,6 +40,22 @@ export function formatDateLabel(iso) {
   return DATE_FORMAT.format(new Date(`${iso}T00:00:00`));
 }
 
+const DATE_TIME_FORMAT = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+export function formatDateTimeLabel(value) {
+  if (!value) return "";
+
+  const date = new Date(String(value).replace(" ", "T"));
+  if (Number.isNaN(date.getTime())) return String(value);
+
+  return DATE_TIME_FORMAT.format(date);
+}
+
 const NPR_FORMAT = new Intl.NumberFormat("en-NP", {
   style: "currency",
   currency: "NPR",

@@ -6,11 +6,23 @@ function normalizeTime(value) {
   return /^\d{2}:\d{2}$/.test(raw) ? `${raw}:00` : raw;
 }
 
+function normalizeDateTime(value) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+
+  const match = raw.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) return null;
+
+  return `${match[1]} ${match[2]}:${match[3]}:${match[4] ?? '00'}`;
+}
+
 export const getShows = async (req, res) => {
   try {
     const { movie_id, date } = req.query;
     const params = [];
-    const conditions = [];
+    const conditions = [
+      'COALESCE(sh.booking_deadline, TIMESTAMP(sh.show_date, sh.start_time)) > NOW()',
+    ];
 
     if (movie_id) {
       conditions.push('sh.movie_id = ?');
@@ -22,7 +34,7 @@ export const getShows = async (req, res) => {
       params.push(date);
     }
 
-    const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const where = `WHERE ${conditions.join(' AND ')}`;
 
     const [rows] = await pool.query(
       `SELECT
@@ -32,6 +44,10 @@ export const getShows = async (req, res) => {
          DATE_FORMAT(sh.show_date, '%Y-%m-%d') AS show_date,
          TIME_FORMAT(sh.start_time, '%H:%i:%s') AS start_time,
          TIME_FORMAT(sh.end_time, '%H:%i:%s') AS end_time,
+         DATE_FORMAT(
+           COALESCE(sh.booking_deadline, TIMESTAMP(sh.show_date, sh.start_time)),
+           '%Y-%m-%d %H:%i:%s'
+         ) AS booking_deadline,
          sh.ticket_price,
          m.title AS movie_title,
          m.poster_url AS movie_poster,
@@ -55,7 +71,14 @@ export const getShows = async (req, res) => {
 };
 
 export const createShow = async (req, res) => {
-  const { movie_id, screen_id, show_date, start_time, ticket_price } = req.body;
+  const {
+    movie_id,
+    screen_id,
+    show_date,
+    start_time,
+    ticket_price,
+    booking_deadline,
+  } = req.body;
 
   if (!movie_id || !screen_id || !show_date || !start_time || !ticket_price) {
     return res.status(400).json({
@@ -69,6 +92,22 @@ export const createShow = async (req, res) => {
   }
 
   const normalizedStart = normalizeTime(start_time);
+  const showStart = `${show_date} ${normalizedStart}`;
+  const normalizedDeadline = normalizeDateTime(booking_deadline);
+
+  if (normalizedDeadline === null) {
+    return res.status(400).json({
+      message: 'booking_deadline must be a valid date and time',
+    });
+  }
+
+  const finalDeadline = normalizedDeadline || showStart;
+
+  if (finalDeadline > showStart) {
+    return res.status(400).json({
+      message: 'booking_deadline must be on or before the show start time',
+    });
+  }
 
   let conn;
   try {
@@ -115,9 +154,9 @@ export const createShow = async (req, res) => {
     await conn.beginTransaction();
 
     const [result] = await conn.query(
-      `INSERT INTO shows (movie_id, screen_id, show_date, start_time, end_time, ticket_price)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [movie_id, screen_id, show_date, normalizedStart, endTime, price]
+      `INSERT INTO shows (movie_id, screen_id, show_date, start_time, end_time, ticket_price, booking_deadline)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [movie_id, screen_id, show_date, normalizedStart, endTime, price, finalDeadline]
     );
 
     const showId = result.insertId;
@@ -143,6 +182,7 @@ export const createShow = async (req, res) => {
       show_date,
       start_time: normalizedStart,
       end_time: endTime,
+      booking_deadline: finalDeadline,
       ticket_price: price,
       seats_created: seats.length,
       available_seats: seats.length,
@@ -195,6 +235,11 @@ export const getShowSeats = async (req, res) => {
          DATE_FORMAT(sh.show_date, '%Y-%m-%d') AS show_date,
          TIME_FORMAT(sh.start_time, '%H:%i:%s') AS start_time,
          TIME_FORMAT(sh.end_time, '%H:%i:%s') AS end_time,
+         DATE_FORMAT(
+           COALESCE(sh.booking_deadline, TIMESTAMP(sh.show_date, sh.start_time)),
+           '%Y-%m-%d %H:%i:%s'
+         ) AS booking_deadline,
+         (COALESCE(sh.booking_deadline, TIMESTAMP(sh.show_date, sh.start_time)) > NOW()) AS booking_open,
          sh.ticket_price,
          m.title,
          m.poster_url,
@@ -214,6 +259,10 @@ export const getShowSeats = async (req, res) => {
 
     if (showRows.length === 0) {
       return res.status(404).json({ message: 'Show not found' });
+    }
+
+    if (!showRows[0].booking_open) {
+      return res.status(410).json({ message: 'Booking for this showtime has closed.' });
     }
 
     const [seats] = await pool.query(
@@ -254,6 +303,23 @@ export const lockSeats = async (req, res) => {
   try {
     conn = await pool.getConnection();
     await conn.beginTransaction();
+
+    const [showRows] = await conn.query(
+      `SELECT COALESCE(booking_deadline, TIMESTAMP(show_date, start_time)) > NOW() AS booking_open
+       FROM shows
+       WHERE id = ?`,
+      [showId]
+    );
+
+    if (showRows.length === 0) {
+      await conn.rollback();
+      return res.status(404).json({ message: 'Show not found' });
+    }
+
+    if (!showRows[0].booking_open) {
+      await conn.rollback();
+      return res.status(410).json({ message: 'Booking for this showtime has closed.' });
+    }
 
     await conn.query(
       `UPDATE show_seats

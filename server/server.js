@@ -80,9 +80,26 @@ async function initDb() {
       start_time TIME NOT NULL,
       end_time TIME NOT NULL,
       ticket_price DECIMAL(10, 2) NOT NULL,
+      booking_deadline DATETIME NOT NULL,
       FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,
       FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE
     )
+  `);
+
+  const [deadlineColumns] = await pool.query(
+    "SHOW COLUMNS FROM shows LIKE 'booking_deadline'"
+  );
+
+  if (deadlineColumns.length === 0) {
+    await pool.query(
+      'ALTER TABLE shows ADD COLUMN booking_deadline DATETIME NULL AFTER ticket_price'
+    );
+  }
+
+  await pool.query(`
+    UPDATE shows
+    SET booking_deadline = TIMESTAMP(show_date, start_time)
+    WHERE booking_deadline IS NULL
   `);
 
   await pool.query(`

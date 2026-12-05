@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CalendarX2, Clock, MonitorPlay } from "lucide-react";
-import { formatPrice, formatTimeLabel } from "../../utils/showtime";
+import { formatDateTimeLabel, formatPrice, formatTimeLabel } from "../../utils/showtime";
 
 const WEEKDAY_FORMAT = new Intl.DateTimeFormat("en-US", { weekday: "short" });
 const MONTH_FORMAT = new Intl.DateTimeFormat("en-US", { month: "short" });
@@ -154,8 +154,13 @@ export default function ShowtimeSelector({ shows = [] }) {
                     onClick={() => navigate(`/shows/${show.id}/seats`)}
                     className="inline-flex items-center gap-2.5 rounded-full border border-ash-light bg-canvas-light px-4 py-2 text-ink transition-colors duration-150 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:outline-none"
                   >
-                    <span className="font-sans text-body-sm font-semibold tabular-nums">
-                      {formatTimeLabel(show.start_time)}
+                    <span className="flex flex-col items-start leading-tight">
+                      <span className="font-sans text-body-sm font-semibold tabular-nums">
+                        {formatTimeLabel(show.start_time)}
+                      </span>
+                      <span className="font-sans text-caption-sm tabular-nums text-mute-light">
+                        Book by {formatDateTimeLabel(show.booking_deadline)}
+                      </span>
                     </span>
                     <span className="font-sans text-caption-sm tabular-nums text-mute-light">
                       {formatPrice(show.ticket_price)}

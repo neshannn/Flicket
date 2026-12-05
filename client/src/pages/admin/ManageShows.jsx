@@ -4,6 +4,7 @@ import api from "../../services/api";
 import {
   calculateEndTime,
   formatDateLabel,
+  formatDateTimeLabel,
   formatPrice,
   formatTimeLabel,
   todayIso,
@@ -25,6 +26,7 @@ const EMPTY_FORM = {
   screen_id: "",
   show_date: todayIso(),
   start_time: "",
+  booking_deadline: "",
   ticket_price: "",
 };
 
@@ -115,14 +117,20 @@ export default function ManageShows() {
         screen_id: Number(form.screen_id),
         show_date: form.show_date,
         start_time: form.start_time,
+        booking_deadline: form.booking_deadline || null,
         ticket_price: Number(form.ticket_price),
       });
 
       await refreshShows();
       setSuccess(
-        `Show scheduled · ${formatTimeLabel(res.data.start_time)}–${formatTimeLabel(res.data.end_time)} · ${res.data.seats_created} seats seeded.`
+        `Show scheduled · ${formatTimeLabel(res.data.start_time)}–${formatTimeLabel(res.data.end_time)} · Bookings close ${formatDateTimeLabel(res.data.booking_deadline)} · ${res.data.seats_created} seats seeded.`
       );
-      setForm((current) => ({ ...current, start_time: "", ticket_price: "" }));
+      setForm((current) => ({
+        ...current,
+        start_time: "",
+        booking_deadline: "",
+        ticket_price: "",
+      }));
     } catch (err) {
       const data = err.response?.data;
       if (err.response?.status === 409) {
@@ -157,7 +165,8 @@ export default function ManageShows() {
       <h1 className="mt-2 font-display text-display-md font-light text-balance text-ink">Manage Showtimes</h1>
       <p className="mt-3 max-w-xl text-body-sm text-body-light">
         Every showtime reserves its slot plus a {CLEANING_BUFFER}-minute cleaning
-        buffer and automatically seeds the full seat map.
+        buffer and automatically seeds the full seat map. Showtimes drop off
+        listings automatically once their booking deadline passes.
       </p>
 
       {conflict ? (
@@ -273,6 +282,27 @@ export default function ManageShows() {
           </div>
 
           <div>
+            <label htmlFor="show-deadline" className={labelClass}>
+              Booking Deadline
+            </label>
+            <input
+              id="show-deadline"
+              type="datetime-local"
+              value={form.booking_deadline}
+              max={
+                form.show_date && form.start_time
+                  ? `${form.show_date}T${form.start_time}`
+                  : undefined
+              }
+              onChange={updateField("booking_deadline")}
+              className={inputClass}
+            />
+            <p className="mt-1 text-caption-sm text-mute-light">
+              Optional. Defaults to the show start time.
+            </p>
+          </div>
+
+          <div>
             <label htmlFor="show-price" className={labelClass}>
               Ticket Price (NPR)
             </label>
@@ -342,6 +372,7 @@ export default function ManageShows() {
                     <thead>
                       <tr className="text-caption-sm tracking-[0.08em] text-mute-light uppercase">
                         <th className="px-5 py-3 font-medium">Time</th>
+                        <th className="px-5 py-3 font-medium">Book By</th>
                         <th className="px-5 py-3 font-medium">Movie</th>
                         <th className="px-5 py-3 font-medium">Screen</th>
                         <th className="px-5 py-3 font-medium">Format</th>
@@ -356,6 +387,9 @@ export default function ManageShows() {
                           <td className="whitespace-nowrap px-5 py-3 font-sans text-caption-md tabular-nums text-ink">
                             {formatTimeLabel(show.start_time)} –{" "}
                             {formatTimeLabel(show.end_time)}
+                          </td>
+                          <td className="whitespace-nowrap px-5 py-3 font-sans text-caption-md tabular-nums text-body-light">
+                            {formatDateTimeLabel(show.booking_deadline)}
                           </td>
                           <td className="px-5 py-3 text-caption-md text-ink">
                             {show.movie_title}

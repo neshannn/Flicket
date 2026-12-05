@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS shows (
   start_time TIME NOT NULL,
   end_time TIME NOT NULL,
   ticket_price DECIMAL(10, 2) NOT NULL,
+  booking_deadline DATETIME NOT NULL,
   CONSTRAINT fk_shows_movie FOREIGN KEY (movie_id)
     REFERENCES movies (id) ON DELETE CASCADE,
   CONSTRAINT fk_shows_screen FOREIGN KEY (screen_id)
