@@ -14,7 +14,7 @@ const linkFocus =
   "focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark focus-visible:outline-none rounded-full";
 
 const navLinkBase =
-  "text-caption-md font-medium tracking-[0.02em] text-ink transition-colors duration-150 hover:text-ink-deep";
+  "font-display text-caption-md font-medium tracking-[0.02em] text-ink transition-colors duration-150 hover:text-ink-deep";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -97,7 +97,7 @@ export default function Navbar() {
               {isAdmin ? (
                 <Link
                   to="/admin"
-                  className={`inline-flex h-8 items-center rounded-full px-3 text-caption-md font-medium text-ink transition-colors duration-150 hover:text-ink-deep ${linkFocus}`}
+                  className={`inline-flex h-8 items-center rounded-full px-3 font-display text-caption-md font-medium text-ink transition-colors duration-150 hover:text-ink-deep ${linkFocus}`}
                 >
                   Admin
                 </Link>
@@ -108,7 +108,7 @@ export default function Navbar() {
                   onClick={() => setProfileOpen((open) => !open)}
                   aria-haspopup="menu"
                   aria-expanded={profileOpen}
-                  className={`inline-flex h-8 items-center gap-2 rounded-full border border-ash-light pl-1 pr-3 text-caption-md font-medium text-ink transition-colors duration-150 hover:border-ink ${linkFocus}`}
+                  className={`inline-flex h-8 items-center gap-2 rounded-full border border-ash-light pl-1 pr-3 font-display text-caption-md font-medium text-ink transition-colors duration-150 hover:border-ink ${linkFocus}`}
                 >
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-white">
                     {initial}
@@ -141,7 +141,7 @@ export default function Navbar() {
                         role="menuitem"
                         to="/my-bookings"
                         onClick={() => setProfileOpen(false)}
-                        className="flex h-9 items-center rounded-md px-3 text-caption-md font-medium text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                        className="flex h-9 items-center rounded-md px-3 font-display text-caption-md font-medium text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                       >
                         My Bookings
                       </Link>
@@ -150,7 +150,7 @@ export default function Navbar() {
                           role="menuitem"
                           to="/admin"
                           onClick={() => setProfileOpen(false)}
-                          className="flex h-9 items-center rounded-md px-3 text-caption-md font-medium text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                          className="flex h-9 items-center rounded-md px-3 font-display text-caption-md font-medium text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                         >
                           Admin Dashboard
                         </Link>
@@ -159,7 +159,7 @@ export default function Navbar() {
                         role="menuitem"
                         type="button"
                         onClick={handleLogout}
-                        className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-caption-md font-medium text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                        className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left font-display text-caption-md font-medium text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                       >
                         <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                         Sign out
@@ -173,13 +173,13 @@ export default function Navbar() {
             <>
               <Link
                 to="/login"
-                className={`inline-flex h-8 items-center rounded-full px-3 text-caption-md font-medium text-ink transition-colors duration-150 hover:text-ink-deep ${linkFocus}`}
+                className={`inline-flex h-8 items-center rounded-full px-3 font-display text-caption-md font-medium text-ink transition-colors duration-150 hover:text-ink-deep ${linkFocus}`}
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="inline-flex h-8 items-center rounded-full bg-primary px-4 text-button-md text-white transition-colors duration-150 hover:bg-primary-pressed focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark focus-visible:outline-none"
+                className="inline-flex h-8 items-center rounded-full bg-ink px-4 font-display text-button-md text-white transition-colors duration-150 hover:bg-ink-deep focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark focus-visible:outline-none"
               >
                 Register
               </Link>
@@ -214,7 +214,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`py-2 text-caption-md font-medium text-white/80 hover:text-white ${linkFocus}`}
+                className={`py-2 font-display text-caption-md font-medium text-white/80 hover:text-white ${linkFocus}`}
               >
                 {link.label}
               </a>
@@ -238,7 +238,7 @@ export default function Navbar() {
                   <Link
                     to="/my-bookings"
                     onClick={() => setMenuOpen(false)}
-                    className="py-2 text-caption-md font-medium text-white/80 hover:text-white"
+                    className="py-2 font-display text-caption-md font-medium text-white/80 hover:text-white"
                   >
                     My Bookings
                   </Link>
@@ -246,7 +246,7 @@ export default function Navbar() {
                     <Link
                       to="/admin"
                       onClick={() => setMenuOpen(false)}
-                      className="py-2 text-caption-md font-medium text-white/80 hover:text-white"
+                      className="py-2 font-display text-caption-md font-medium text-white/80 hover:text-white"
                     >
                       Admin Dashboard
                     </Link>
@@ -266,14 +266,14 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setMenuOpen(false)}
-                  className={`inline-flex h-9 flex-1 items-center justify-center rounded-full border border-hairline-dark text-button-md text-white hover:bg-white/10 ${linkFocus}`}
+                  className={`inline-flex h-9 flex-1 items-center justify-center rounded-full border border-hairline-dark font-display text-button-md text-white hover:bg-white/10 ${linkFocus}`}
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMenuOpen(false)}
-                  className={`inline-flex h-9 flex-1 items-center justify-center rounded-full bg-primary text-button-md text-white hover:bg-primary-pressed focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark focus-visible:outline-none`}
+                  className={`inline-flex h-9 flex-1 items-center justify-center rounded-full bg-ink font-display text-button-md text-white hover:bg-ink-deep focus-visible:ring-2 focus-visible:ring-link-dark focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark focus-visible:outline-none`}
                 >
                   Register
                 </Link>
